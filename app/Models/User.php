@@ -20,6 +20,10 @@ class User extends Authenticatable
 	{
     return $this->hasMany(Kategori::class);
 	}
+    public function kegiatans()
+    {
+    return $this->hasMany(Kegiatan::class);
+    }
     /**
      * Get the attributes that should be cast.
      *

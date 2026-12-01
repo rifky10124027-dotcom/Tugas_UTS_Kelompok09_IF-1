@@ -12,4 +12,8 @@ class Kategori extends Model
     {
         return $this->belongsTo(User::class);
     }
+    public function kegiatans()
+    {
+    return $this->hasMany(Kegiatan::class);
+    }
 }
