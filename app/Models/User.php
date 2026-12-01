@@ -16,7 +16,10 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
-
+	public function kategoris()
+	{
+    return $this->hasMany(Kategori::class);
+	}
     /**
      * Get the attributes that should be cast.
      *
