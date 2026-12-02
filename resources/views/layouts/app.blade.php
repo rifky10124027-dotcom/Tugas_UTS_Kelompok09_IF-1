@@ -13,6 +13,7 @@
             @auth
                 <div class="d-flex align-items-center text-white">
                     <a href="{{ route('kategori.index') }}" class="text-white me-3 text-decoration-none">Kategori</a>
+                    <a href="{{ route('kegiatan.index') }}" class="text-white me-3 text-decoration-none">Kegiatan</a>
                     <span class="me-3">{{ auth()->user()->name }}</span>
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
