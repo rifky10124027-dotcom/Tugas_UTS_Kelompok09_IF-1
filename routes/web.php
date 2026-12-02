@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KegiatanController;
+use App\Http\Controllers\ChecklistController;
 use Illuminate\Support\Facades\Route;
 
 // Hanya untuk pengguna yang belum login
@@ -24,4 +25,11 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Kegiatan
     Route::resource('kegiatan', KegiatanController::class);
+	
+	// Checklist milik sebuah kegiatan
+	Route::post('kegiatan/{kegiatan}/checklist', [ChecklistController::class, 'store'])->name('checklist.store');
+	Route::get('checklist/{checklist}/edit', [ChecklistController::class, 'edit'])->name('checklist.edit');
+	Route::put('checklist/{checklist}', [ChecklistController::class, 'update'])->name('checklist.update');
+	Route::patch('checklist/{checklist}/toggle', [ChecklistController::class, 'toggle'])->name('checklist.toggle');
+	Route::delete('checklist/{checklist}', [ChecklistController::class, 'destroy'])->name('checklist.destroy');
 });
