@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\KegiatanController;
 use Illuminate\Support\Facades\Route;
 
 // Hanya untuk pengguna yang belum login
@@ -20,4 +21,7 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Kategori (tanpa halaman show)
     Route::resource('kategori', KategoriController::class)->except('show');
+
+    // CRUD Kegiatan
+    Route::resource('kegiatan', KegiatanController::class);
 });
