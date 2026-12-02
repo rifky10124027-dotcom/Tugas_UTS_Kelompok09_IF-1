@@ -25,4 +25,9 @@ class Kegiatan extends Model
     {
         return $this->belongsTo(Kategori::class);
     }
+
+    public function checklists()
+    {
+        return $this->hasMany(Checklist::class);
+    }
 }
