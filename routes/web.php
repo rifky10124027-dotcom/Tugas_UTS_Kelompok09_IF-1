@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KegiatanController;
 use App\Http\Controllers\ChecklistController;
+use App\Http\Controllers\CatatanController; 
 use Illuminate\Support\Facades\Route;
 
 // Hanya untuk pengguna yang belum login
@@ -32,4 +33,10 @@ Route::middleware('auth')->group(function () {
 	Route::put('checklist/{checklist}', [ChecklistController::class, 'update'])->name('checklist.update');
 	Route::patch('checklist/{checklist}/toggle', [ChecklistController::class, 'toggle'])->name('checklist.toggle');
 	Route::delete('checklist/{checklist}', [ChecklistController::class, 'destroy'])->name('checklist.destroy');
+
+	// Catatan milik sebuah kegiatan
+	Route::post('kegiatan/{kegiatan}/catatan', [CatatanController::class, 'store'])->name('catatan.store');
+	Route::get('catatan/{catatan}/edit', [CatatanController::class, 'edit'])->name('catatan.edit');
+	Route::put('catatan/{catatan}', [CatatanController::class, 'update'])->name('catatan.update');
+	Route::delete('catatan/{catatan}', [CatatanController::class, 'destroy'])->name('catatan.destroy');
 });

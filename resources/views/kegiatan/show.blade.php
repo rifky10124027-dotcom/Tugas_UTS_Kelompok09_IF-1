@@ -29,5 +29,6 @@
 </div>
 
 @include('checklist.section')
+@include('catatan.section')
 
 @endsection
