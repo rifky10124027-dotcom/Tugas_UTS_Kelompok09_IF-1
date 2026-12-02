@@ -30,4 +30,9 @@ class Kegiatan extends Model
     {
         return $this->hasMany(Checklist::class);
     }
+
+    public function catatans()
+    {
+        return $this->hasMany(Catatan::class);
+    }
 }
